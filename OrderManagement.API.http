@@ -1,0 +1,49 @@
+@OrderManagement.API_HostAddress = http://localhost:5067
+
+### List products
+GET {{OrderManagement.API_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+### Create a product
+POST {{OrderManagement.API_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Sample product",
+  "sku": "SAMPLE-001",
+  "price": 19.99,
+  "stockQuantity": 25
+}
+
+###
+
+### Create a customer
+POST {{OrderManagement.API_HostAddress}}/api/customers
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane.doe@example.com",
+  "phone": "555-0100",
+  "companyName": "Example Company"
+}
+
+###
+
+### Create an order (replace IDs with existing customer and product IDs)
+POST {{OrderManagement.API_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 2
+    }
+  ]
+}
+
+###
