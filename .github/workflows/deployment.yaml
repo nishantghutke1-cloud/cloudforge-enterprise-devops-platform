@@ -1,23 +1,29 @@
+
 name: Cloud Native Deployment
-# on:
-#     push:
-#         branches:
-#             - main
 on:
-  workflow_dispatch: 
+    push:
+        branches:
+            - dev
+
+    workflow_dispatch:
+
 jobs:
-    deploy:
-        name: Deploy to EC2
-        runs-on: self-hosted
-        steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v4
+  deploy:
+    name: Deploy to EC2
+    runs-on: self-hosted
 
-            - name: Docker install
-              run: sudo apt-get update && sudo apt-get install -y  && sudo apt-get install docker.io -y && docker-compose-plugin 
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-            - name: Docker Version check
-              run:  docker --version
-            
-            - name: Docker compose
-              run:  docker compose up -d
+      - name: Docker Version Check
+        run: docker --version
+
+      - name: Docker Compose Version Check
+        run: docker compose version
+
+      - name: Deploy Application
+        run: docker compose up -d --build
+
+      - name: Verify Containers
+        run: docker ps
