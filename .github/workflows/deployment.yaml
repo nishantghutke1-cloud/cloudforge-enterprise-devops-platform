@@ -17,6 +17,13 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Configure Environment
+        env:
+          SA_PASSWORD: ${{ secrets.SA_PASSWORD }}
+        run: |
+          printf 'SA_PASSWORD=%s\n' "$SA_PASSWORD" > .env
+          chmod 600 .env
+
       - name: Docker Version Check
         run: docker --version
 
